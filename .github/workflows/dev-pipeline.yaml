@@ -24,6 +24,6 @@ jobs:
       - name: Java install dependencies
         run: java --version
       - name: Sonar cloud scan
-        uses: SonarSource/sonarqube-scan-action@<v8.3.0>
+        uses: SonarSource/sonarqube-scan-action@v8.3.0
         env:
           SONAR_TOKEN: ${{ secrets.SONAR_TOKEN }}
