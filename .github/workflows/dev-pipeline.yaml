@@ -6,7 +6,10 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v6
-      - uses: actions/setup-java@25
+      - uses: actions/setup-java@6
+        with:
+          distribution: 'temurin' # Required (e.g., temurin, corretto, microsoft, zulu)
+          java-version: '25'
       - run: mvn clean package -DskipTests
       - run: java --version
   sonar:
@@ -15,9 +18,10 @@ jobs:
       - uses: actions/checkout@v6
         with:
          fetch-depth: 0
-      - uses: actions/setup-java@25
+      - uses: actions/setup-java@6
         with:
-          { java-version: '25', distribution: temurin }
+          distribution: 'temurin' # Required (e.g., temurin, corretto, microsoft, zulu)
+          java-version: '25'
       - name: Java install dependencies
         run: java --version
       - name: Sonar cloud scan
