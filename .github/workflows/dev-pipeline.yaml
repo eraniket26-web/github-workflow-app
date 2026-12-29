@@ -1,0 +1,13 @@
+name: dev
+run-name: ${{ github.actor }} is learning Github actions
+on: [push]
+jobs:
+  maven-build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v6
+        with:
+          java-version: 25
+
+      - run: mvn clean package -DskipTests
+      - run: java -version
