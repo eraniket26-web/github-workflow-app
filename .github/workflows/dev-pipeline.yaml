@@ -7,9 +7,6 @@ jobs:
     steps:
       - uses: actions/checkout@v6
       - uses: actions/setup-java@25
-        with:
-          { java-version: '25', distribution: temurin}
-
       - run: mvn clean package -DskipTests
       - run: java --version
   sonar:
