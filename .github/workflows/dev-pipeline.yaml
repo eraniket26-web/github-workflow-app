@@ -1,43 +1,57 @@
 
-name: Build and Push Docker Image to ECR
+name: dev
 
-run-name: ${{ github.actor }} is building and pushing an image to ECR
+run-name: ${{ github.actor }} is learning Github actions
 
-on:
-  push:
-    branches:
-      - main
+on: [push]
 
 jobs:
+
   maven-build:
-    name: Build and Push to Amazon ECR
     runs-on: ubuntu-latest
 
     steps:
-      # Step 1: Checkout source code
       - name: Checkout source code
         uses: actions/checkout@v5
 
-      # Step 2: Setup Java
       - name: Setup Java
         uses: actions/setup-java@v5
         with:
-          distribution: temurin
+          distribution: 'temurin'
           java-version: '25'
           cache: maven
 
-      # Step 3: Build Maven project
       - name: Build Maven project
         run: mvn clean package
 
-      # Step 4: Verify Java and Docker
       - name: Check Java version
         run: java --version
 
-      - name: Check Docker version
+      - name: Check docker version
         run: docker --version
 
-      # Step 5: Configure AWS credentials
+      - name: Setup Docker file
+        uses: docker/setup-docker-action@v5
+
+      - name: Login to Docker Hub
+        uses: docker/login-action@v4
+        with:
+          username: ${{ secrets.DOCKERHUB_USERNAME }}
+          password: ${{ secrets.DOCKERHUB_TOKEN }}
+
+
+      - name: Build and Push docker image
+        uses: docker/build-push-action@v6
+        with:
+          context: .
+          file: ./Dockerfile
+          push: true
+          tags: |
+            ${{ secrets.DOCKERHUB_USERNAME }}/git-workflow-app:latest
+            ${{ secrets.DOCKERHUB_USERNAME }}/git-workflow-app:${{ github.sha }}
+
+
+
       - name: Configure AWS credentials
         uses: aws-actions/configure-aws-credentials@v4
         with:
@@ -45,22 +59,20 @@ jobs:
           aws-secret-access-key: ${{ secrets.AWS_SECRET_ACCESS_KEY }}
           aws-region: ap-south-1
 
-      # Step 6: Login to Amazon ECR
       - name: Login to Amazon ECR
         id: login-ecr
         uses: aws-actions/amazon-ecr-login@v2
 
-      # Step 7: Setup Docker Buildx
       - name: Setup Docker Buildx
         uses: docker/setup-buildx-action@v3
 
-      # Step 8: Build and Push Docker Image
       - name: Build and Push Docker Image to ECR
         uses: docker/build-push-action@v6
         with:
-          context: .
-          file: ./Dockerfile
-          push: true
-          tags: |
-            525666468717.dkr.ecr.ap-south-1.amazonaws.com/github-workflow-app-demo:latest
-            525666468717.dkr.ecr.ap-south-1.amazonaws.com/github-workflow-app-demo:${{ github.sha }}
+         context: .
+         file: ./Dockerfile
+         push: true
+         tags: |
+              525666468717.dkr.ecr.ap-south-1.amazonaws.com/github-workflow-app-demo:latest
+              525666468717.dkr.ecr.ap-south-1.amazonaws.com/github-workflow-app-demo:${{ github.sha }}  
+
