@@ -27,3 +27,14 @@ jobs:
       - name: Check Java version
         run: java --version
 
+      - name: Check docker version
+        run: docker --version
+
+      - name: Build docker image
+        run:
+           docker build -t . git-workflow-app:v1
+
+      - name: Verify docker image
+        run: docker images
+
+
