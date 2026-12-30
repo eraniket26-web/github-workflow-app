@@ -31,8 +31,8 @@ jobs:
         run: docker --version
 
       - name: Build docker image
-        run:
-           docker build -t . git-workflow-app:v1
+        run: |
+            docker build -t git-workflow-app:v1.0 .
 
       - name: Verify docker image
         run: docker images
