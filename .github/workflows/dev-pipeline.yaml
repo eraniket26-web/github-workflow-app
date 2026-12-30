@@ -46,7 +46,6 @@ jobs:
           file: ./Dockerfile
           push: true
           tags: |
-            ${{ secrets.DOCKERHUB_USERNAME }}/git-workflow-app:latest
             ${{ secrets.DOCKERHUB_USERNAME }}/git-workflow-app:${{ github.sha }}
 
       - name: Verify docker image
